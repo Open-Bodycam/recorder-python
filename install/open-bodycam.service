@@ -1,0 +1,11 @@
+[Unit]
+Description=open-bodycam
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/open-bodycam/
+ExecStart=/bin/sh ./start.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -13,7 +13,7 @@ class Logger:
     def __init__(self, name: str):
         self.logger = logging.getLogger(name)
         logging.basicConfig(
-            level=logging.DEBUG,
+            level=logging.INFO,
             format="%(asctime)s.%(msecs)03d %(levelname)-8s %(message)s",
             handlers=[
                 logging.FileHandler("app.log"),

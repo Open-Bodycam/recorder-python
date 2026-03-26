@@ -10,13 +10,13 @@ from obc.Camera import Camera
 from obc.Utils import globalLogger
 
 
-class MainReocrder(Thread):
+class MainRecorder(Thread):
     def __init__(self, camera: Camera, output_dir: str, clip_length=30):
-        super().__init__(name="MainReocrder")
+        super().__init__(name="MainRecorder")
         self.camera = camera
         self.clip_length = clip_length
         self.output_dir = output_dir
-        globalLogger.info("MainReocrder has been set up.")
+        globalLogger.info("MainRecorder has been set up.")
 
     def get_output_path(self):
         return f"{path.join(self.output_dir, datetime.now().isoformat(timespec='seconds'))}.ts"
@@ -48,14 +48,14 @@ class MainReocrder(Thread):
             output.open_output(FfmpegOutput(output_path))
 
     def run(self):
-        globalLogger.info("MainReocrder started.")
+        globalLogger.info("MainRecorder started.")
         try:
             # self.start_splittable_recording()
             self.start_circular_recording()
         except KeyboardInterrupt:
-            globalLogger.info("MainReocrder received KeyboardInterrupt.")
+            globalLogger.info("MainRecorder received KeyboardInterrupt.")
             self.stop()
 
     def stop(self):
         self.camera.stop_recording()
-        globalLogger.info("MainReocrder stopped.")
+        globalLogger.info("MainRecorder stopped.")
