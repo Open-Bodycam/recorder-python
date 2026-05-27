@@ -58,7 +58,7 @@ class Camera:
         globalLogger.info("Camera ready OwO")
 
     def start_recording(self, output: Output | str, quality: Quality = Quality.MEDIUM):
-        if type(output) == "string":
+        if isinstance(output, str):
             output = FfmpegOutput(output)
 
         self.camera.start_recording(

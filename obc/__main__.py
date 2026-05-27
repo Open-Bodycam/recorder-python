@@ -35,7 +35,7 @@ from obc.Utils import globalLogger
     "--width", default=1280, help="Process (output) resolution - width. Defaults 1280."
 )
 @click.option(
-    "--height", default=720, help="Process (output) resolution - height. Defaults 20."
+    "--height", default=720, help="Process (output) resolution - height. Defaults 720."
 )
 @click.option("--fps", default=30.0, help="Frames per second. Defaults 30.0.")
 @click.option(
