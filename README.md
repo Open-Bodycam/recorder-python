@@ -13,6 +13,7 @@
       - [Configure systemd](#configure-systemd)
     - [Usage](#usage)
   - [Hardware](#hardware)
+  - [Testing](#testing)
 
 
 ## Overview
@@ -113,7 +114,7 @@ Options:
                             1296.
   --width INTEGER           Process (output) resolution - width. Defaults
                             1280.
-  --height INTEGER          Process (output) resolution - height. Defaults 20.
+  --height INTEGER          Process (output) resolution - height. Defaults 720.
   --fps FLOAT               Frames per second. Defaults 30.0.
   --bitrate INTEGER         Recording bitrate. Defaults 10000000
   --capture-format TEXT     Capture (sensor) format. Defaults "RGB888".
@@ -125,3 +126,20 @@ You can access the Open Bodycam's outer case on our [GitHub](https://github.com/
 
 For more hardware information, visit [Open Bodycam's official site](https://open-bodycam.xtl.tw/the-build) for the build guide.
 
+
+## Testing
+
+Install test dependency:
+```bash
+python3 -m pip install -r requirements-dev.txt
+```
+
+Run portable unit tests (works without Raspberry Pi camera hardware):
+```bash
+python3 -m pytest -m unit
+```
+
+Run hardware-only tests (for Raspberry Pi environments):
+```bash
+python3 -m pytest -m hardware
+```

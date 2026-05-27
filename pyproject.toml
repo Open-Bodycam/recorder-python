@@ -1,0 +1,5 @@
+[tool.pytest.ini_options]
+markers = [
+  "hardware: tests that require Raspberry Pi camera hardware",
+  "unit: portable unit tests runnable on any machine",
+]
